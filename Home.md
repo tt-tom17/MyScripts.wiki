@@ -2,7 +2,7 @@
   
 ## Fahrplan_to_NSPanel.ts  
   
-Das Script liest die JSON-Daten von dem Adapter Fahrplan aus dem Bereich Abfahrtstafeln. Es werden maximal die ersten 6 Abfahrten ausgelesen. Wenn der Verspätungsalarm im Script aktiv ist, wird auf dem NSPanel eine Popupnotifypage angezeigt mit Infomartionen. Das Script legt alle benötigten Objekte im Broker an.  
+Das Script liest die JSON-Daten von dem [Adapter Fahrplan](https://github.com/gaudes/ioBroker.fahrplan) aus dem Bereich Abfahrtstafeln. Es werden maximal die ersten 6 Abfahrten ausgelesen. Wenn der Verspätungsalarm im Script aktiv ist, wird auf dem NSPanel eine Popupnotifypage angezeigt mit Infomartionen. Das Script legt alle benötigten Objekte im Broker an.  
   
 *  **Einstelllungen:**  
   
@@ -14,9 +14,9 @@ const AnzahlHaltestellen: number = 1;               // Anzahl der Haltestellen /
 const VerspaetungPopup: boolean = true;             // Bei Verspätung soll PopupNotifypage auf dem Panel angezeigt werden
 const Verspaetungszeit:number = 300;                // Verspätungszeit in sekunden
 ```  
-**DP_NSPanel** ist die selbe Konstante, wie aus dem NSPanel-Script die Konstante "NSPanel_Path". Beide werte müssen gleich sein.  
-**DP_userdata** und **DP_Alias**: sind die Ort, wo das Script seine Objekt anlegen soll.  
-**AnzahlHaltestellen**: gibt die Anzahl der Abfahrtstafeln an die Ausgelesen werden sollen. Diese müssen im Adapter an erster Stelle und fortlaufen sein. Für jede Abfahrtstafel (Haltestelle) werden Objekte unter **FahrplanAnzeiger** angelegt.  
+**DP_NSPanel** ist die selbe Konstante, wie aus dem NSPanel-Script die Konstante "NSPanel_Path". Beide Werte müssen gleich sein.  
+**DP_userdata** und **DP_Alias**: sind die Orte, wo das Script seine Objekt anlegt.  
+**AnzahlHaltestellen**: Anzahl der Abfahrtstafeln, die ausgelesen werden sollen. Diese müssen im Adapter an erster Stelle und fortlaufen sein. Für jede Abfahrtstafel (Haltestelle) werden Objekte unter **FahrplanAnzeiger** angelegt.  
 **VerspaetungPopup** und **Verspaetungszeit**: damit wird festgelegt, ob eine Meldung angezeigt werden soll und wie groß die Verspätung (in sek) sein muss.  
 
 * **Pageconfig im Panel-Script**  
