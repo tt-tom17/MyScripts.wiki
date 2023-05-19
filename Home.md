@@ -84,4 +84,4 @@ let Abfall = <PageEntities>
 ```
   
 * **Hinweise**  
-Wenn im Script die Konstante "DEBUG" auf True steht, bekommt man im Log das Event vom Kalender angezeigt und kann es besser verglichen mit den Konstanten der Tonnen. Die meisten Fehler entstehen durch Leerzeichen.
+Wenn im Script die Konstante "Debug" auf True steht, bekommt man im Log das Event vom Kalender angezeigt und kann es besser verglichen mit den Konstanten der Tonnen. Die meisten Fehler entstehen durch Leerzeichen.
