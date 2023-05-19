@@ -43,4 +43,45 @@ Beim ersten Start kann es zu Meldungen im ioBroker kommen, da die Datenpunkte er
   
 ![Bild 2](https://user-images.githubusercontent.com/101348966/230870729-a3354f27-c44c-44bb-8c79-b48d044c57aa.jpeg)
 ![Bild 3](https://user-images.githubusercontent.com/101348966/230870781-686327b0-669b-46e6-9125-4e090106a48d.jpeg)
+  
 
+***
+
+## Abfall_to_NSPanel.ts
+
+* **Einstellungen:**  
+
+```
+const idAbfalliCal: string = 'ical.0'; // iCal Instanz zum Abfallkalender
+const idUserdataAbfallVerzeichnis: string = '0_userdata.0.Abfallkalender'; // Name des Datenpunktverzeichnis unter 0_userdata.0 -> Strandard = 0_userdata.0.Abfallkalender
+const idAliasPanelVerzeichnis: string = 'alias.0.NSPanel'; //Name PanelVerzeichnis unter alias.0. Standard = alias.0.NSPanel.1
+const idAliasAbfallVerzeichnis: string = 'Abfall'; //Name Verzeichnis unterhalb der idPanelverzeichnis  Standard = Abfall
+
+const idZeichenLoeschen: number = 14; // x Zeichen links vom String abziehen, wenn vor dem Eventname noch Text steht z.B. Strassenname; Standard = 0
+const idRestmuellName: string = 'Hausmüll'; // Schwarze Tonne
+const idWertstoffName: string = 'Gelber Sack'; // Gelbe Tonne / Sack
+const idPappePapierName: string = 'Papier';  // Blaue Tonne
+const idBioabfaelleName: string = 'Biomüll'; // Braune Tonne
+
+```  
+
+* **Pageconfig im Panel-Script**  
+  
+```
+let Abfall = <PageEntities>
+        {
+            'type': 'cardEntities',
+            'heading': 'Abfallkalender',
+            'useColor': true,
+            'subPage': false,
+            'items': [
+                <PageItem>{ id: 'alias.0.NSPanel.Abfall.event1',icon: 'trash-can'},
+                <PageItem>{ id: 'alias.0.NSPanel.Abfall.event2',icon: 'trash-can'},
+                <PageItem>{ id: 'alias.0.NSPanel.Abfall.event3',icon: 'trash-can'},
+                <PageItem>{ id: 'alias.0.NSPanel.Abfall.event4',icon: 'trash-can'}
+            ]
+        };
+```
+  
+* **Hinweise**  
+Wenn im Script die Konstante "DEBUG" auf True steht, bekommt man im Log das Event vom Kalender angezeigt und kann es besser verglichen mit den Konstanten der Tonnen. Die meisten Fehler entstehen durch Leerzeichen.
