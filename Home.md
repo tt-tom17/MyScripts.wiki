@@ -1,6 +1,6 @@
 # Hinweise zu den Scripts  
   
-## Fahrplan_to_NSPanel.ts  
+## Fahrplan_to_NSPanel.ts  v1.1.2
   
 Das Script liest die JSON-Daten von dem [Adapter Fahrplan](https://github.com/gaudes/ioBroker.fahrplan) aus dem Bereich Abfahrtstafeln. Es werden maximal die ersten 6 Abfahrten ausgelesen. Wenn der Verspätungsalarm im Script aktiv ist, wird auf dem NSPanel eine Popupnotifypage angezeigt mit Infomartionen. Das Script legt alle benötigten Objekte im Broker an.  
   
@@ -13,11 +13,18 @@ const DP_Alias: string = 'alias.0.NSPanel.allgemein.';         // Pfad unter ali
 const AnzahlHaltestellen: number = 1;               // Anzahl der Haltestellen / Anzeigetafeln
 const VerspaetungPopup: boolean = true;             // Bei Verspätung soll PopupNotifypage auf dem Panel angezeigt werden
 const Verspaetungszeit:number = 300;                // Verspätungszeit in sekunden
+
+// Map für icon => [line.mode vom Fahrplan, Iconname aus der Icon-Datei (NSPanel)]
+const FahrzeugMap = new Map([
+    ['bus', 'bus'],
+    ['train', 'train']
+]);
 ```  
 **DP_NSPanel** ist die selbe Konstante, wie aus dem NSPanel-Script die Konstante "NSPanel_Path". Beide Werte müssen gleich sein.  
 **DP_userdata** und **DP_Alias**: sind die Orte, wo das Script seine Objekt anlegt.  
 **AnzahlHaltestellen**: Anzahl der Abfahrtstafeln, die ausgelesen werden sollen. Diese müssen im Adapter an erster Stelle und fortlaufen sein. Für jede Abfahrtstafel (Haltestelle) werden Objekte unter **FahrplanAnzeiger** angelegt.  
 **VerspaetungPopup** und **Verspaetungszeit**: damit wird festgelegt, ob eine Meldung angezeigt werden soll und wie groß die Verspätung (in sek) sein muss.  
+**FahrzeugMap** ist ein Mapping, wo dem Fahrzeugnamen (line.mode) aus dem Fahrplan ein Iconname aus der Icondatei (NSPanel) zugewiesen werden kann. Sollte vom Fahrplan ein Fahrzeugname gesendet werden, der in der Map nicht vorhanden ist, wird eine Fehlermeldung ins Log geschrieben und als  Standard-Icon das Info Symbol (information-outline) gesetzt.
 
 * **Pageconfig im Panel-Script**  
   
