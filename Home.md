@@ -54,23 +54,30 @@ Beim ersten Start kann es zu Meldungen im ioBroker kommen, da die Datenpunkte er
 
 ***
 
-## Abfall_to_NSPanel.ts
+## Abfall_to_NSPanel.ts V5.1.0
 
 * **Einstellungen:**  
 
 ```
-const idAbfalliCal: string = 'ical.0'; // iCal Instanz zum Abfallkalender
+const idTrashData: string = 'ical.0.data.table'; // Datenpunkt mit Daten im JSON Format
 const idUserdataAbfallVerzeichnis: string = '0_userdata.0.Abfallkalender'; // Name des Datenpunktverzeichnis unter 0_userdata.0 -> Strandard = 0_userdata.0.Abfallkalender
-const idAliasPanelVerzeichnis: string = 'alias.0.NSPanel'; //Name PanelVerzeichnis unter alias.0. Standard = alias.0.NSPanel.1
+const idAliasPanelVerzeichnis: string = 'alias.0.NSPanel.allgemein'; //Name PanelVerzeichnis unter alias.0. Standard = alias.0.NSPanel.1
 const idAliasAbfallVerzeichnis: string = 'Abfall'; //Name Verzeichnis unterhalb der idPanelverzeichnis  Standard = Abfall
 
-const idZeichenLoeschen: number = 14; // x Zeichen links vom String abziehen, wenn vor dem Eventname noch Text steht z.B. Strassenname; Standard = 0
-const idRestmuellName: string = 'Hausmüll'; // Schwarze Tonne
-const idWertstoffName: string = 'Gelber Sack'; // Gelbe Tonne / Sack
-const idPappePapierName: string = 'Papier';  // Blaue Tonne
-const idBioabfaelleName: string = 'Biomüll'; // Braune Tonne
+const anzahlZeichenLoeschen: number = 0; // x Zeichen links vom String abziehen, wenn vor dem Eventname noch Text steht z.B. Strassenname; Standard = 0
+
+const jsonEventName1: string = 'Gelbe Tonne, Biotonne, Restmülltonne'; // Vergleichstring für Schwarze Tonne
+const customEventName1: string = 'Ohne Papiertonne';        // benutzerdefinierter Text für schwarze Tonne
+const jsonEventName2: string = 'Gelbe Sack'; // Vergleichstring für Gelbe Tonne / Sack
+const customEventName2: string = '';        // benutzerdefinierter Text für gelbe Tonne
+const jsonEventName3: string = 'Gelbe Tonne, Biotonne, Restmülltonne, Blaue Papiertonne, Restmülltonne 4-wöchentlich';    // Vergleichstring für Blaue Tonne
+const customEventName3: string = 'Mit Papiertonne';       // benutzerdefinierter Text für blaue Tonne
+const jsonEventName4: string = 'Biomüll';   // Vergleichstring für Braune Tonne
+const customEventName4: string = '';        // benutzerdefinierter Text für braune Tonne
 
 ```  
+**jsonEventNameX** ist der Name aus den iCal - Daten, der zum Verglich genutzt wird.  
+**customEventNameX** hier kann ein eigner Eventname gesetzt werden, der auf dem Panel angezeigt werden soll. Wenn die Konstante leer bleibt, wird der Name vom der Konstante jsonEventName genutzt.
 
 * **Pageconfig im Panel-Script**  
   
