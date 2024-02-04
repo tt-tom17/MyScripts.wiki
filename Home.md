@@ -6,7 +6,7 @@ Das Script liest die JSON-Daten von dem [Adapter Fahrplan](https://github.com/ga
   
 *  **Einstelllungen:**  
   
-```
+```typescript
 const DP_NSPanel: string = '0_userdata.0.NSPanel.Flur.';        // Standard 0_userdata.0.NSPanel.1.
 const DP_userdata: string = '0_userdata.0.NSPanel.Allgemein.';        // Pafad unter 0_userdata.0  Automatisch wird "FahrplanAnzeiger.HaltestelleX.AbfahrtX" durch das Script erzeugt
 const DP_Alias: string = 'alias.0.NSPanel.allgemein.';         // Pfad unter alias.0       Automatisch wird "FahrplanAnzeiger.HaltestelleX.AbfahrtX" durch das Script erzeugt
@@ -30,7 +30,7 @@ const FahrzeugMap = new Map([
 
 * **Pageconfig im Panel-Script**  
   
-```
+```typescript
 let FahrplanEntities:PageType =
 {
     'type': 'cardEntities',
@@ -58,13 +58,14 @@ Beim ersten Start kann es zu Meldungen im ioBroker kommen, da die Datenpunkte er
 
 * **Einstellungen:**  
 
-```
+```typescript
 const idTrashData: string = 'ical.0.data.table'; // Datenpunkt mit Daten im JSON Format
 const idUserdataAbfallVerzeichnis: string = '0_userdata.0.Abfallkalender'; // Name des Datenpunktverzeichnis unter 0_userdata.0 -> Strandard = 0_userdata.0.Abfallkalender
 const idAliasPanelVerzeichnis: string = 'alias.0.NSPanel.allgemein'; //Name PanelVerzeichnis unter alias.0. Standard = alias.0.NSPanel.1
 const idAliasAbfallVerzeichnis: string = 'Abfall'; //Name Verzeichnis unterhalb der idPanelverzeichnis  Standard = Abfall
 
-const anzahlZeichenLoeschen: number = 0; // x Zeichen links vom String abziehen, wenn vor dem Eventname noch Text steht z.B. Strassenname; Standard = 0
+const delCharLeft: number = 0; // x Zeichen links vom Event abziehen, wenn vor dem Eventname noch Text steht z.B. Strassenname; Standard = 0
+const delCharRight: number = 0; // x Zeichen rechts vom Event abziehen, wenn nach dem Eventname noch Text steht z.B. ein Datum; Standard = 0
 
 const jsonEventName1: string = 'Gelbe Tonne, Biotonne, Restmülltonne'; // Vergleichstring für Schwarze Tonne
 const customEventName1: string = 'Ohne Papiertonne';        // benutzerdefinierter Text für schwarze Tonne
@@ -76,12 +77,30 @@ const jsonEventName4: string = 'Biomüll';   // Vergleichstring für Braune Tonn
 const customEventName4: string = '';        // benutzerdefinierter Text für braune Tonne
 
 ```  
-**jsonEventNameX** ist der Name aus den iCal - Daten, der zum Verglich genutzt wird.  
-**customEventNameX** hier kann ein eigner Eventname gesetzt werden, der auf dem Panel angezeigt werden soll. Wenn die Konstante leer bleibt, wird der Name vom der Konstante jsonEventName genutzt.
+**delchartLeft / delChartRight** damit können die Zeichen vor `left` und hinten `right` vom Eventnamen aus dem iCal-Adapter gelöschht werden. z.B. steht im JSON vom ICal als event -> `Straße - Papier - 06.09.22`  
+```json
+{"date":"Übermorgen ","event":"Straße - Papier - 06.09.22","_class":"ical_Abfall ical_dayafter","_date":"2022-09-05T23:00:00.000Z","_end":"2022-09-06T23:00:00.000Z", ...
+```
+und ihr wollt / müsst Anfang und Ende löschen, damit nur noch `Papier` übrig bleibt, weil sich ggf. das Datum hinten immer ändert oder der Strassenname euch stört. Dann muss die Einstellung der Parameter so sein.  
+```typescript
+const delCharLeft: number = 9;
+const delCharRight: number = 11;
+```
+Ihr müsst immer mit 1 anfangen zu zählen. Von vorne, wie von hinten.  
+  
+**jsonEventNameX** ist der Name aus den iCal - Daten, der zum Verglich genutzt wird. Achtet darauf, dass wenn ihr den Eventnamen mit den Parametern oben beschneidet, hier auch den gekürte name eingetragen wird. Im DebugLog könnt ihr sehen, wie der Eventname aussieht
+```
+script.js.common.Testcenter.Abfall_to_NSPanelbeta: Datum: Übermorgen
+script.js.common.Testcenter.Abfall_to_NSPanelbeta: Event: Papier
+script.js.common.Testcenter.Abfall_to_NSPanelbeta: Kontrolle Leerzeichen %Papier%
+script.js.common.Testcenter.Abfall_to_NSPanelbeta: Abfallnummer: 1
+```
+  
+**customEventNameX** hier kann ein eigner Eventname gesetzt werden, der auf dem Panel angezeigt werden soll. Wenn die Konstante leer bleibt, wird der Name vom der Konstante `jsonEventNameX` genutzt.
 
 * **Pageconfig im Panel-Script**  
   
-```
+```typescript
 let Abfall: PageType =
         {
             'type': 'cardEntities',
