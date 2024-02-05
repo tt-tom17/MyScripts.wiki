@@ -54,7 +54,7 @@ Beim ersten Start kann es zu Meldungen im ioBroker kommen, da die Datenpunkte er
 
 ***
 
-## Abfall_to_NSPanel.ts V5.1.0
+## Abfall_to_NSPanel.ts V5.1.2
 
 * **Einstellungen:**  
 
