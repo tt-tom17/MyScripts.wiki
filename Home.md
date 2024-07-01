@@ -1,31 +1,55 @@
 # Hinweise zu den Scripts  
   
-## Fahrplan_to_NSPanel.ts  v1.1.3
+## Fahrplan_to_NSPanel.ts  v1.3.0
   
 Das Script liest die JSON-Daten von dem [Adapter Fahrplan](https://github.com/gaudes/ioBroker.fahrplan) aus dem Bereich Abfahrtstafeln. Es werden maximal die ersten 6 Abfahrten ausgelesen. Wenn der Verspätungsalarm im Script aktiv ist, wird auf dem NSPanel eine Popupnotifypage angezeigt mit Infomartionen. Das Script legt alle benötigten Objekte im Broker an.  
   
 *  **Einstelllungen:**  
   
 ```typescript
-const DP_NSPanel: string = '0_userdata.0.NSPanel.Flur.';        // Standard 0_userdata.0.NSPanel.1.
-const DP_userdata: string = '0_userdata.0.NSPanel.Allgemein.';        // Pafad unter 0_userdata.0  Automatisch wird "FahrplanAnzeiger.HaltestelleX.AbfahrtX" durch das Script erzeugt
-const DP_Alias: string = 'alias.0.NSPanel.allgemein.';         // Pfad unter alias.0       Automatisch wird "FahrplanAnzeiger.HaltestelleX.AbfahrtX" durch das Script erzeugt
-const AnzahlHaltestellen: number = 1;               // Anzahl der Haltestellen / Anzeigetafeln
-const AnzahlAbfahrten: number = 4;                  // Abfahrten an der Haltestelle -> mehr als 4 kann das NSPanel noch nicht anzeigen
-const VerspaetungPopup: boolean = true;             // Bei Verspätung soll PopupNotifypage auf dem Panel angezeigt werden
-const Verspaetungszeit:number = 300;                // Verspätungszeit in sekunden
+/**
+ * Allgemeine Einstellungen
+ */
+const dp_NSPanel: string = '0_userdata.0.NSPanel.1.'; // Standard 0_userdata.0.NSPanel.1.
+const dp_Userdata: string = '0_userdata.0.NSPanel.allgemein.'; // Pafad unter 0_userdata.0  Automatisch wird "FahrplanAnzeiger.HaltestelleX.AbfahrtX" durch das Script erzeugt
+const dp_Alias: string = 'alias.0.NSPanel.allgemein.'; // Pfad unter alias.0       Automatisch wird "FahrplanAnzeiger.HaltestelleX.AbfahrtX" durch das Script erzeugt
+
+/**
+ * Einstellungen für Halltestellen / Anzeigetafeln
+ */
+const nummernlHaltestellen: string[] = ['0', '2']; // Anzahl der Haltestellen / Anzeigetafeln
+const anzahlAbfahrtenHaltestelle: number = 4; // Abfahrten an der Haltestelle -> mehr als 4 kann das NSPanel noch nicht anzeigen
+const verspaetungPopupHaltestelle: boolean = true; // Bei Verspätung soll PopupNotifypage auf dem Panel angezeigt werden
+const verspaetungszeitHaltestelle: number = 300; // Verspätungszeit in sek
+let info: string = '';
+
+/**
+ * Einstellungen für Routen
+ */
+const NummernRouten: string[] = ['1']; // Anzahl der Routen
+const anzahlAbfahrtenRoute: number = 4; // Abfahrten an der Route -> mehr als 4 kann das NSPanel noch nicht anzeigen
+const verspaetungPopupRoute: boolean = true; // Bei Verspätung soll PopupNotifypage auf dem Panel angezeigt werden
+const verspaetungszeitRoute: number = 300; // Verspätungszeit in sek
 
 // Map für icon => [line.mode vom Fahrplan, Iconname aus der Icon-Datei (NSPanel)]
-const FahrzeugMap = new Map([
+const fahrzeugMap = new Map([
     ['bus', 'bus'],
-    ['train', 'train']
+    ['train', 'train'],
 ]);
+
 ```  
 **DP_NSPanel** ist die selbe Konstante, wie aus dem NSPanel-Script die Konstante "NSPanel_Path". Beide Werte müssen gleich sein.  
 **DP_userdata** und **DP_Alias**: sind die Orte, wo das Script seine Objekt anlegt.  
-**AnzahlHaltestellen**: Anzahl der Abfahrtstafeln, die ausgelesen werden sollen. Diese müssen im Adapter an erster Stelle und fortlaufen sein. Für jede Abfahrtstafel (Haltestelle) werden Objekte unter **FahrplanAnzeiger** angelegt.  
-**AnzahlAbfahrten**: Anzahl der Abfahrten die von jeder Haltestelle ausgelesen werden -> Das Panel kann nur 4 Abfahrten anzeigen.  
-**VerspaetungPopup** und **Verspaetungszeit**: damit wird festgelegt, ob eine Meldung angezeigt werden soll und wie groß die Verspätung (in sek) sein muss.  
+
+**NummernHaltestellen**: Nummern der Abfahrtstafeln, die ausgewertet werden sollen. Zum Beispiel für `TimetableDepature1`wird `'1'`eingetragen. Die Nummern sind durch Komma zu trennen. Für jede Abfahrtstafel (Haltestelle) werden Objekte unter **FahrplanAnzeiger** angelegt.  
+**AnzahlAbfahrtenHaltestelle**: Anzahl der Abfahrten die von jeder Haltestelle ausgelesen werden -> Das Panel kann nur 4 Abfahrten anzeigen.  
+**VerspaetungPopupHaltestelle** und **VerspaetungszeitHalstestelle**: damit wird festgelegt, ob eine Meldung angezeigt werden soll und wie groß die Verspätung (in sek) sein muss.  
+  
+
+ Für die Routen werden die Einstellungen seperat durch geführt.
+
+ Wenn keine Auwertung erfolgen soll, dann muss das Array von NummernHaltestellen bzw. NummernRouten leer bleiben `[]`     
+
 **FahrzeugMap** ist ein Mapping, wo dem Fahrzeugnamen (line.mode) aus dem Fahrplan ein Iconname aus der Icondatei (NSPanel) zugewiesen werden kann. Sollte vom Fahrplan ein Fahrzeugname gesendet werden, der in der Map nicht vorhanden ist, wird eine Fehlermeldung ins Log geschrieben und als  Standard-Icon das Info Symbol (information-outline) gesetzt.
 
 * **Pageconfig im Panel-Script**  
